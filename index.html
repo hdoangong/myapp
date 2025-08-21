@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đếm Cử Động Thai Nhi</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="api-client.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Đếm Cử Động Thai Nhi</h1>
+        
+        <div class="counter-section">
+            <button id="countButton" class="btn-count">Ghi Nhận Cử Động</button>
+            <div class="count-info">
+                <p class="selected-date">Ngày đã chọn: <span id="selectedDateDisplay"></span></p>
+                <p class="achievement-note">* Đạt khi có ≥10 cử động trong 2 giờ liền kề</p>
+            </div>
+        </div>
+
+        <div class="data-section">
+            <h2>Lịch Sử Cử Động</h2>
+            
+            <div class="date-picker">
+                <label for="dateSelector">Chọn ngày: </label>
+                <input type="date" id="dateSelector" class="date-input">
+            </div>
+            
+            <div class="table-container">
+                <table id="movementTable">
+                    <thead>
+                        <tr>
+                            <th>Ngày</th>
+                            <th>Giờ</th>
+                            <th>Thời gian cử động</th>
+                            <th>Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="movementData">
+                        <!-- Dữ liệu sẽ được thêm vào đây bằng JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+            
+            
+        </div>
+
+        <div class="data-management">
+            <h2>Quản lý dữ liệu</h2>
+            
+            <div class="date-range-picker">
+                <div class="date-range-item">
+                    <label for="startDatePicker">Từ ngày: </label>
+                    <input type="date" id="startDatePicker" class="date-input">
+                </div>
+                <div class="date-range-item">
+                    <label for="endDatePicker">Đến ngày: </label>
+                    <input type="date" id="endDatePicker" class="date-input">
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="viewReportBtn" class="btn-view">Xem báo cáo</button>
+            </div>
+        </div>
+        
+        <div id="reportContainer" class="report-preview">
+            <div class="report-header">
+                <h2 id="reportTitle">Báo Cáo Cử Động Thai Nhi</h2>
+                <p id="reportDate">Ngày xuất báo cáo: <span></span></p>
+                <p id="reportDateRange">Dữ liệu từ ngày <span class="start-date"></span> đến ngày <span class="end-date"></span></p>
+            </div>
+            
+            <div class="report-table-container">
+                <table class="report-table">
+                    <thead>
+                        <tr>
+                            <th>Ngày</th>
+                            <th>Giờ</th>
+                            <th>Thời gian cử động</th>
+                            <th>Kết quả</th>
+                        </tr>
+                    </thead>
+                    <tbody id="reportTableBody">
+                        <!-- Dữ liệu báo cáo sẽ được thêm vào đây -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

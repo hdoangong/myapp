@@ -1,0 +1,421 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f5ff;
+    color: #333;
+}
+
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #8e44ad;
+    margin-bottom: 30px;
+}
+
+h2 {
+    color: #8e44ad;
+    margin: 20px 0;
+}
+
+.date-picker {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.date-input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    font-size: 16px;
+    color: #333;
+    flex-grow: 1;
+    margin: 0 10px;
+}
+
+.calendar-btn {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 5px 10px;
+}
+
+.counter-section {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.btn-count {
+    background-color: #8e44ad;
+    color: white;
+    border: none;
+    padding: 15px 30px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    margin-bottom: 15px;
+}
+
+.btn-count:hover {
+    background-color: #6c3483;
+}
+
+.count-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.selected-date {
+    font-size: 18px;
+    margin-bottom: 5px;
+}
+
+.achievement-note {
+    font-size: 14px;
+    font-style: italic;
+    color: #666;
+    margin-top: 0;
+}
+
+.summary-info {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin: 20px 0;
+    padding: 15px;
+    background-color: #fff;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.count-info p {
+    font-size: 16px;
+    position: relative;
+}
+
+.count-info span {
+    font-weight: bold;
+    color: #8e44ad;
+}
+
+.achievement-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.achievement-status.achieved {
+    background-color: #27ae60;
+    color: white;
+}
+
+.achievement-status.not-achieved {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.data-section {
+    background-color: #f9f9f9;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+    border: 1px solid #ddd;
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+/* tbody tr:nth-child(even) {
+    background-color: #f9f9f9;
+} */
+
+tbody tr:hover {
+    background-color: #f0f0f0;
+}
+
+/* tr.danger, td.danger {
+    background-color: #ffebee;
+    color: #c62828;
+} */
+
+.date-cell {
+    font-weight: bold;
+    text-align: center;
+    vertical-align: middle;
+    color: #8e44ad;
+    font-size: 1.1em;
+}
+
+.hour-cell {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.hour-cell.danger {
+    background-color: #ffebee;
+    color: #c62828;
+    font-weight: bold;
+}
+
+.time-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.time-cell div {
+    padding: 2px 5px;
+}
+
+.result-cell {
+    text-align: center;
+    vertical-align: middle;
+    background-color: #fff;
+    border-left: 2px solid #ddd;
+    min-width: 180px;
+}
+
+.result-summary {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+}
+
+.result-summary p {
+    margin: 5px 0;
+    font-size: 14px;
+}
+
+.result-summary strong {
+    color: #8e44ad;
+}
+
+.data-management {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 20px;
+}
+
+.file-input-container {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.btn-import {
+    background-color: #f39c12;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+    display: inline-block;
+}
+
+.btn-import:hover {
+    background-color: #e67e22;
+}
+
+#importStatus {
+    display: block;
+    margin-top: 10px;
+    font-style: italic;
+    color: #666;
+}
+
+.date-range-picker {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+    background-color: #f9f9f9;
+    padding: 15px;
+    border-radius: 5px;
+    border: 1px solid #e0e0e0;
+}
+
+.date-range-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.date-range-row label {
+    min-width: 80px;
+    font-weight: bold;
+}
+
+/* Đã xóa CSS cho date-arrow */
+
+.action-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.btn-export, .btn-view {
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    font-size: 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-export {
+    background-color: #2ecc71;
+}
+
+.btn-export:hover {
+    background-color: #27ae60;
+}
+
+.btn-view {
+    background-color: #3498db;
+}
+
+.btn-view:hover {
+    background-color: #2980b9;
+}
+
+/* Đã xóa CSS cho btn-txt */
+
+/* Định dạng cho phần xem trước báo cáo */
+.report-preview {
+    margin-top: 30px;
+    background-color: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.report-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.report-header h3 {
+    color: #8e44ad;
+    margin-bottom: 10px;
+}
+
+.report-header p {
+    margin: 5px 0;
+}
+
+.report-note {
+    font-style: italic;
+    font-size: 14px;
+    color: #666;
+}
+
+.report-table-container {
+    overflow-x: auto;
+    margin-bottom: 20px;
+}
+
+.report-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+.report-table th,
+.report-table td {
+    padding: 10px;
+    text-align: left;
+    border: 1px solid #ddd;
+}
+
+.report-table th {
+    background-color: #f2f2f2;
+    font-weight: bold;
+}
+
+/* .report-table tr.danger td {
+    background-color: #ffebee;
+    color: #c62828;
+} */
+
+.report-table .status-achieved {
+    color: #27ae60;
+    font-weight: bold;
+    text-align: center;
+    display: block;
+}
+
+.report-table .status-not-achieved {
+    color: #e74c3c;
+    font-weight: bold;
+    text-align: center;
+    display: block;
+}
+
+.report-footer {
+    margin-top: 20px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+}
+
+@media (max-width: 600px) {
+    .count-info {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .btn-count {
+        padding: 12px 24px;
+        font-size: 16px;
+    }
+}
